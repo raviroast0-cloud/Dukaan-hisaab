@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#166534">
+  <title>किराना दुकान मैनेजर</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🛒 किराना दुकान मैनेजर</h1>
+    <p>आपकी दुकान का पूरा हिसाब</p>
+  </header>
+
+  <nav>
+    <button data-page="dashboard" class="active">होम</button>
+    <button data-page="stock">स्टॉक</button>
+    <button data-page="sales">बिक्री</button>
+    <button data-page="purchases">खरीद</button>
+    <button data-page="khata">खाता</button>
+    <button data-page="expenses">खर्च</button>
+    <button data-page="reports">रिपोर्ट</button>
+    <button data-page="backup">बैकअप</button>
+  </nav>
+
+  <main>
+    <section id="dashboard" class="page active">
+      <h2>आज का हिसाब</h2>
+      <div class="cards">
+        <div class="card">
+          <span>आज की बिक्री</span>
+          <strong id="todaySales">₹0.00</strong>
+        </div>
+        <div class="card">
+          <span>आज की खरीद</span>
+          <strong id="todayPurchases">₹0.00</strong>
+        </div>
+        <div class="card">
+          <span>आज का खर्च</span>
+          <strong id="todayExpenses">₹0.00</strong>
+        </div>
+        <div class="card">
+          <span>कुल सामान</span>
+          <strong id="totalProducts">0</strong>
+        </div>
+      </div>
+
+      <h3>स्टॉक की जानकारी</h3>
+      <div id="lowStock"></div>
+
+      <h3>हाल की बिक्री</h3>
+      <div id="recentSales"></div>
+    </section>
+
+    <section id="stock" class="page">
+      <h2>स्टॉक मैनेजमेंट</h2>
+
+      <form id="productForm">
+        <input type="hidden" id="productId">
+
+        <label>सामान का नाम</label>
+        <input id="productName" required placeholder="जैसे चावल">
+
+        <label>यूनिट</label>
+        <select id="productUnit">
+          <option value="kg">किलो</option>
+          <option value="gram">ग्राम</option>
+          <option value="piece">पीस</option>
+          <option value="packet">पैकेट</option>
+          <option value="liter">लीटर</option>
+          <option value="dozen">दर्जन</option>
+          <option value="other">अन्य</option>
+        </select>
+
+        <label>शुरुआती मात्रा</label>
+        <input id="productQty" type="text" inputmode="decimal"
+               placeholder="जैसे 10.5" value="0">
+
+        <label>खरीद रेट (प्रति यूनिट)</label>
+        <input id="productCost" type="text" inputmode="decimal"
+               placeholder="जैसे 40.50" value="0">
+
+        <label>बिक्री रेट (प्रति यूनिट)</label>
+        <input id="productPrice" type="text" inputmode="decimal"
+               placeholder="जैसे 50.75" value="0">
+
+        <div class="actions">
+          <button type="submit">सामान सेव करें</button>
+          <button type="button" id="saveNext" class="secondary">
+            सेव + Next सामान
+          </button>
+          <button type="button" id="cancelEdit" class="light">
+            साफ करें
+          </button>
+        </div>
+      </form>
+
+      <h3>स्टॉक की लिस्ट</h3>
+      <input id="stockSearch" placeholder="सामान खोजें...">
+      <div id="stockList"></div>
+    </section>
+
+    <section id="sales" class="page">
+      <h2>नई बिक्री</h2>
+
+      <form id="saleForm">
+        <label>सामान चुनें</label>
+        <select id="saleProduct" required></select>
+
+        <label>मात्रा</label>
+        <input id="saleQty" type="text" inputmode="decimal"
+               placeholder="जैसे 2.5" required>
+
+        <label>रेट (प्रति यूनिट)</label>
+        <input id="saleRate" type="text" inputmode="decimal" required>
+
+        <label>ग्राहक का नाम</label>
+        <input id="saleCustomer" placeholder="ग्राहक का नाम">
+
+        <label>पेमेंट का प्रकार</label>
+        <select id="salePayment">
+          <option value="cash">नकद</option>
+          <option value="credit">उधार</option>
+          <option value="partial">कुछ नकद, कुछ उधार</option>
+        </select>
+
+        <label>जमा रकम</label>
+        <input id="salePaid" type="text" inputmode="decimal" value="0">
+
+        <p class="total">कुल रकम: <strong id="saleTotal">₹0.00</strong></p>
+        <button type="submit">बिक्री सेव करें</button>
+      </form>
+
+      <h3>बिक्री की लिस्ट</h3>
+      <div id="salesList"></div>
+    </section>
+
+    <section id="purchases" class="page">
+      <h2>नई खरीद</h2>
+
+      <form id="purchaseForm">
+        <label>स्टॉक से सामान चुनें</label>
+        <select id="purchaseProduct" required></select>
+
+        <label>मात्रा</label>
+        <input id="purchaseQty" type="text" inputmode="decimal"
+               placeholder="जैसे 5.5" required>
+
+        <label>खरीद रेट (प्रति यूनिट)</label>
+        <input id="purchaseRate" type="text" inputmode="decimal" required>
+
+        <label>सप्लायर का नाम</label>
+        <input id="purchaseSupplier" placeholder="सप्लायर का नाम">
+
+        <label>पेमेंट का प्रकार</label>
+        <select id="purchasePayment">
+          <option value="cash">नकद</option>
+          <option value="credit">उधार</option>
+          <option value="partial">कुछ नकद, कुछ उधार</option>
+        </select>
+
+        <label>जमा रकम</label>
+        <input id="purchasePaid" type="text" inputmode="decimal" value="0">
+
+        <p class="total">कुल रकम: <strong id="purchaseTotal">₹0.00</strong></p>
+        <button type="submit">खरीद सेव करें</button>
+      </form>
+
+      <h3>खरीद की लिस्ट</h3>
+      <div id="purchasesList"></div>
+    </section>
+
+    <section id="khata" class="page">
+      <h2>उधार खाता</h2>
+
+      <form id="khataForm">
+        <label>नाम</label>
+        <input id="khataName" required placeholder="ग्राहक या सप्लायर का नाम">
+
+        <label>खाते का प्रकार</label>
+        <select id="khataType">
+          <option value="customer">ग्राहक से लेना है</option>
+          <option value="supplier">सप्लायर को देना है</option>
+        </select>
+
+        <label>रकम</label>
+        <input id="khataAmount" type="text" inputmode="decimal" required>
+
+        <label>नोट</label>
+        <input id="khataNote" placeholder="विवरण">
+
+        <button type="submit">खाता जोड़ें</button>
+      </form>
+
+      <h3>खाते की लिस्ट</h3>
+      <div id="khataList"></div>
+    </section>
+
+    <section id="expenses" class="page">
+      <h2>दुकान का खर्च</h2>
+
+      <form id="expenseForm">
+        <label>खर्च का नाम</label>
+        <input id="expenseName" required placeholder="जैसे बिजली बिल">
+
+        <label>रकम</label>
+        <input id="expenseAmount" type="text" inputmode="decimal" required>
+
+        <label>तारीख</label>
+        <input id="expenseDate" type="date" required>
+
+        <button type="submit">खर्च सेव करें</button>
+      </form>
+
+      <h3>खर्च की लिस्ट</h3>
+      <div id="expensesList"></div>
+    </section>
+
+    <section id="reports" class="page">
+      <h2>महीने की रिपोर्ट</h2>
+
+      <label>महीना चुनें</label>
+      <input type="month" id="reportMonth">
+
+      <div class="cards">
+        <div class="card">
+          <span>कुल बिक्री</span>
+          <strong id="reportSales">₹0.00</strong>
+        </div>
+        <div class="card">
+          <span>कुल खरीद</span>
+          <strong id="reportPurchases">₹0.00</strong>
+        </div>
+        <div class="card">
+          <span>कुल खर्च</span>
+          <strong id="reportExpenses">₹0.00</strong>
+        </div>
+        <div class="card">
+          <span>बिक्री - खरीद - खर्च</span>
+          <strong id="reportBalance">₹0.00</strong>
+        </div>
+      </div>
+
+      <div id="reportDetails"></div>
+    </section>
+
+    <section id="backup" class="page">
+      <h2>बैकअप और रिस्टोर</h2>
+      <p>अपने डेटा की सुरक्षित कॉपी डाउनलोड करें।</p>
+      <button id="exportBackup">बैकअप डाउनलोड करें</button>
+
+      <hr>
+
+      <h3>बैकअप वापस लाएं</h3>
+      <p>पहले डाउनलोड की गई JSON बैकअप फाइल चुनें।</p>
+      <input type="file" id="importFile" accept=".json">
+      <button id="importBackup" class="secondary">डेटा रिस्टोर करें</button>
+
+      <p class="warning">
+        ध्यान दें: रिस्टोर करने पर मौजूदा डेटा की जगह बैकअप का डेटा आ जाएगा।
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>किराना दुकान मैनेजर | आपका डेटा आपके डिवाइस में</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
