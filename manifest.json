@@ -1,0 +1,11 @@
+{
+  "name": "किराना दुकान मैनेजर",
+  "short_name": "किराना मैनेजर",
+  "description": "किराना दुकान का स्टॉक, बिक्री, खरीद और उधार खाता",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3f4f6",
+  "theme_color": "#166534"
+}
