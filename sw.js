@@ -1,4 +1,4 @@
-const CACHE_NAME = "kirana-store-v1";
+const CACHE_NAME = "kirana-store-v2";
 
 const FILES_TO_CACHE = [
   "./",
