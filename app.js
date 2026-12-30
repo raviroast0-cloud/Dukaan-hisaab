@@ -505,15 +505,35 @@ document.getElementById("khataForm").addEventListener("submit", async e => {
 });
 
 async function renderKhata() {
-  const records = (await getAll("khata")).reverse();
+  const records = await getAll("khata");
+  const groups = {};
+
+  records.forEach(k => {
+    const key = k.type + "::" + k.name;
+
+    if (!groups[key]) {
+      groups[key] = {
+        name: k.name,
+        type: k.type,
+        amount: 0,
+        date: k.date
+      };
+    }
+
+    groups[key].amount += Number(k.amount) || 0;
+    groups[key].date = k.date;
+  });
+
+  const list = Object.values(groups);
 
   document.getElementById("khataList").innerHTML =
-    records.length ? records.map(k => `
+    list.length ? list.map(k => `
       <div class="data-item">
         <p><b>${escapeHTML(k.name)}</b></p>
         <p>${k.type === "customer" ? "ग्राहक से लेना है" : "सप्लायर को देना है"}</p>
-        <p>रकम: ${money(k.amount)}</p>
-        <p>${escapeHTML(k.note || "")} | ${k.date}</p>
+        <p>बाकी रकम: ${money(k.amount)}</p>
+        <p>स्थिति: ${k.amount <= 0 ? "पूरा हिसाब चुकता" : "बाकी है"}</p>
+        <p>आखिरी तारीख: ${k.date}</p>
       </div>
     `).join("") : '<div class="empty">खाते में अभी कोई एंट्री नहीं है।</div>';
 }
