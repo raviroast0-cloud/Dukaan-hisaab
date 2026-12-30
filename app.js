@@ -305,7 +305,7 @@ function updatePurchaseTotal() {
 });
 
 async function addKhataEntry(name, type, amount, note) {
-  if (amount <= 0) return;
+  if (!name || amount === 0) return;
 
   await addRecord("khata", {
     name,
