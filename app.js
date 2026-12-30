@@ -445,32 +445,46 @@ document.getElementById("purchaseForm").addEventListener("submit", async e => {
 
 async function renderSales() {
   const records = (await getAll("sales")).reverse();
+  const search = (document.getElementById("salesSearch")?.value || "").trim().toLowerCase();
+
+  const filtered = records.filter(s =>
+  (s.productName || "").toLowerCase().includes(search) ||
+  (s.customer || "").toLowerCase().includes(search)
+);
 
   document.getElementById("salesList").innerHTML =
-    records.length ? records.map(s => `
+    filtered.length ? filtered.map(s => `
       <div class="data-item">
         <p><b>${escapeHTML(s.productName)}</b></p>
         <p>${s.qty} ${escapeHTML(s.unit)} × ${money(s.rate)}</p>
         <p>कुल: ${money(s.total)} | जमा: ${money(s.paid)} | बाकी: ${money(s.due)}</p>
         <p>ग्राहक: ${escapeHTML(s.customer || "-")} | ${s.date}</p>
       </div>
-    `).join("") : '<div class="empty">अभी कोई बिक्री नहीं हुई।</div>';
+    `).join("") : '<div class="empty">कोई बिक्री नहीं मिली।</div>';
 }
 
 async function renderPurchases() {
   const records = (await getAll("purchases")).reverse();
+  const search = (document.getElementById("purchasesSearch")?.value || "").trim().toLowerCase();
+
+  const filtered = records.filter(p =>
+    (p.productName || "").toLowerCase().includes(search) ||
+    (p.supplier || "").toLowerCase().includes(search)
+  );
 
   document.getElementById("purchasesList").innerHTML =
-    records.length ? records.map(p => `
+    filtered.length ? filtered.map(p => `
       <div class="data-item">
         <p><b>${escapeHTML(p.productName)}</b></p>
         <p>${p.qty} ${escapeHTML(p.unit)} × ${money(p.rate)}</p>
         <p>कुल: ${money(p.total)} | जमा: ${money(p.paid)} | बाकी: ${money(p.due)}</p>
         <p>सप्लायर: ${escapeHTML(p.supplier || "-")} | ${p.date}</p>
       </div>
-    `).join("") : '<div class="empty">अभी कोई खरीद नहीं हुई।</div>';
+    `).join("") : '<div class="empty">कोई खरीद नहीं मिली।</div>';
 }
 
+document.getElementById("salesSearch").addEventListener("input", renderSales);
+document.getElementById("purchasesSearch").addEventListener("input", renderPurchases);
 document.getElementById("khataForm").addEventListener("submit", async e => {
   e.preventDefault();
 
