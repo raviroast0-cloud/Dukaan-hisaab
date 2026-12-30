@@ -492,18 +492,19 @@ document.getElementById("khataForm").addEventListener("submit", async e => {
   const type = document.getElementById("khataType").value;
   const amount = number(document.getElementById("khataAmount").value);
   const note = document.getElementById("khataNote").value.trim();
-
+const entryType = document.getElementById("khataEntryType").value;
   if (!name || amount <= 0) {
     alert("नाम और सही रकम भरें।");
     return;
   }
 
-  await addKhataEntry(name, type, amount, note);
-  e.target.reset();
-  await refresh();
-  alert("खाता सेव हो गया।");
-});
+  const finalAmount = entryType === "payment" ? -amount : amount;
 
+await addKhataEntry(name, type, finalAmount, note);
+e.target.reset();
+await refresh();
+alert(entryType === "payment" ? "भुगतान जमा हो गया।" : "उधार सेव हो गया।");
+});
 async function renderKhata() {
   const records = await getAll("khata");
   const groups = {};
