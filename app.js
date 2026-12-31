@@ -520,6 +520,16 @@ alert(entryType === "payment" ? "भुगतान जमा हो गया�
 });
 async function renderKhata() {
   const records = await getAll("khata");
+
+  const names = [...new Set(
+    records.map(k => k.name).filter(Boolean)
+  )];
+
+  document.getElementById("khataNames").innerHTML =
+    names.map(name =>
+      `<option value="${escapeHTML(name)}"></option>`
+    ).join("");
+
   const groups = {};
 
   records.forEach(k => {
