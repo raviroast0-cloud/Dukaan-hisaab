@@ -8,6 +8,15 @@
   <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="style.css">
 </head>
+  <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(() => console.log("Service Worker Registered"))
+      .catch(error => console.error(error));
+  });
+}
+  </script>
 <body>
   <header>
     <h1>🛒 किराना दुकान मैनेजर</h1>
