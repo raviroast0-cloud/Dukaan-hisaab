@@ -244,18 +244,31 @@ async function renderStock() {
       </div>
     `).join("") : '<div class="empty">अभी कोई सामान नहीं है।</div>';
 
-  const options = products.map(p =>
-    `<option value="${p.id}">${escapeHTML(p.name)} (${escapeHTML(p.unit)})</option>`
-  ).join("");
+  const saleSearch = document.getElementById("saleProductSearch").value.trim().toLowerCase();
+const purchaseSearch = document.getElementById("purchaseProductSearch").value.trim().toLowerCase();
 
-  document.getElementById("saleProduct").innerHTML =
-    '<option value="">सामान चुनें</option>' + options;
+const saleOptions = products.filter(p =>
+  p.name.toLowerCase().includes(saleSearch)
+).map(p =>
+  `<option value="${p.id}">${escapeHTML(p.name)} (${escapeHTML(p.unit)})</option>`
+).join("");
 
-  document.getElementById("purchaseProduct").innerHTML =
-    '<option value="">सामान चुनें</option>' + options;
+const purchaseOptions = products.filter(p =>
+  p.name.toLowerCase().includes(purchaseSearch)
+).map(p =>
+  `<option value="${p.id}">${escapeHTML(p.name)} (${escapeHTML(p.unit)})</option>`
+).join("");
+
+document.getElementById("saleProduct").innerHTML =
+  '<option value="">सामान चुनें</option>' + saleOptions;
+
+document.getElementById("purchaseProduct").innerHTML =
+  '<option value="">सामान चुनें</option>' + purchaseOptions;
 }
 
 document.getElementById("stockSearch").addEventListener("input", renderStock);
+document.getElementById("saleProductSearch").addEventListener("input", renderStock);
+document.getElementById("purchaseProductSearch").addEventListener("input", renderStock);
 
 async function setSaleRate() {
   const id = Number(document.getElementById("saleProduct").value);
